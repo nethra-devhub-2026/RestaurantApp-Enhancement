@@ -1,0 +1,102 @@
+.dish-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 20px;
+  border-bottom: 1px solid #d7dfe9;
+}
+
+.dish-details {
+  flex: 1;
+  margin-right: 20px;
+}
+
+.veg,
+.non-veg {
+  width: 18px;
+  height: 18px;
+  border: 2px solid;
+  margin-bottom: 10px;
+}
+
+.veg {
+  border-color: green;
+}
+
+.non-veg {
+  border-color: red;
+}
+
+.dish-name {
+  font-size: 20px;
+  color: #1e293b;
+  margin: 0;
+}
+
+.dish-price {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 10px 0;
+}
+
+.dish-description {
+  color: #64748b;
+  margin-bottom: 15px;
+}
+
+.quantity-container {
+  display: flex;
+  align-items: center;
+  background-color: green;
+  width: fit-content;
+  border-radius: 20px;
+  padding: 5px 15px;
+  margin-bottom: 10px;
+}
+
+.quantity-btn {
+  border: none;
+  background: transparent;
+  color: #ffffff;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.count {
+  color: #ffffff;
+  margin: 0 15px;
+}
+
+.calories {
+  color: orange;
+  font-weight: bold;
+}
+
+.customization {
+  color: blue;
+  font-size: 14px;
+}
+
+.not-available {
+  color: red;
+  font-weight: bold;
+}
+
+.dish-image {
+  width: 150px;
+  height: 150px;
+  border-radius: 10px;
+  object-fit: cover;
+}
+
+@media screen and (max-width: 768px) {
+  .dish-card {
+    flex-direction: column;
+  }
+
+  .dish-image {
+    width: 100%;
+    margin-top: 15px;
+    height: 200px;
+  }
+}

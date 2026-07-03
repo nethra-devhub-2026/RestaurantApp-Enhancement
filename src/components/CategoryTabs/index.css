@@ -1,0 +1,27 @@
+.tabs-container {
+  display: flex;
+  overflow-x: auto;
+  white-space: nowrap;
+  border-bottom: 1px solid #d7dfe9;
+  background-color: #ffffff;
+}
+
+.tabs-container::-webkit-scrollbar {
+  display: none;
+}
+
+.tab-button {
+  border: none;
+  background: transparent;
+  padding: 15px 20px;
+  cursor: pointer;
+  font-size: 16px;
+  color: #475569;
+  flex-shrink: 0;
+}
+
+.active-tab {
+  color: #e53935;
+  border-bottom: 3px solid #e53935;
+  font-weight: bold;
+}
