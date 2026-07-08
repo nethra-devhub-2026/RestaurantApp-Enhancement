@@ -1,77 +1,117 @@
-import {useState, useEffect} from 'react'
-import Header from './components/Header'
+import {Component} from 'react'
+import Navbar from './components/Navbar'
 import CategoryTabs from './components/CategoryTabs'
-import DishItem from './components/DishItem'
+import DishList from './components/DishList'
 import './App.css'
 
-const App = () => {
-  const [restaurantName, setRestaurantName] = useState('')
-  const [menuList, setMenuList] = useState([])
-  const [activeTab, setActiveTab] = useState(0)
-  const [cartCount, setCartCount] = useState(0)
-  const [dishCounts, setDishCounts] = useState({})
+class App extends Component {
+  state = {
+    restaurantName: '',
+    categories: [],
+    activeTab: '',
+    cartCount: 0,
+    dishCounts: {},
+    isLoading: true,
+  }
 
-  useEffect(() => {
-    getRestaurantData()
-  }, [])
+  componentDidMount() {
+    this.getRestaurantData()
+  }
 
-  const getRestaurantData = async () => {
-    const response = await fetch(
-      'https://apis2.ccbp.in/restaurant-app/restaurant-menu-list-details',
-    )
+  getRestaurantData = async () => {
+    const url =
+      'https://apis2.ccbp.in/restaurant-app/restaurant-menu-list-details'
+
+    const response = await fetch(url)
     const data = await response.json()
 
-    setRestaurantName(data[0].restaurant_name)
-    setMenuList(data[0].table_menu_list)
+    const restaurant = data[0]
+
+    const categories = restaurant.table_menu_list
+
+    this.setState({
+      restaurantName: restaurant.restaurant_name,
+      categories,
+      activeTab: categories[0].menu_category,
+      isLoading: false,
+    })
   }
 
-  const increaseCount = id => {
-    const updated = {
-      ...dishCounts,
-      [id]: (dishCounts[id] || 0) + 1,
-    }
-    setDishCounts(updated)
-    setCartCount(Object.values(updated).reduce((a, b) => a + b, 0))
+  changeTab = tabName => {
+    this.setState({
+      activeTab: tabName,
+    })
   }
 
-  const decreaseCount = id => {
-    if (!dishCounts[id]) {
-      return
-    }
+  increaseCount = dishId => {
+    this.setState(prevState => {
+      const previousCount = prevState.dishCounts[dishId] || 0
 
-    const updated = {
-      ...dishCounts,
-      [id]: dishCounts[id] - 1,
-    }
-
-    setDishCounts(updated)
-    setCartCount(Object.values(updated).reduce((a, b) => a + b, 0))
+      return {
+        dishCounts: {
+          ...prevState.dishCounts,
+          [dishId]: previousCount + 1,
+        },
+        cartCount: prevState.cartCount + 1,
+      }
+    })
   }
 
-  return (
-    <div className="app-container">
-      <Header restaurantName={restaurantName} cartCount={cartCount} />
+  decreaseCount = dishId => {
+    this.setState(prevState => {
+      const previousCount = prevState.dishCounts[dishId] || 0
 
-      <CategoryTabs
-        categories={menuList}
-        activeTab={activeTab}
-        changeTab={setActiveTab}
-      />
+      if (previousCount === 0) {
+        return null
+      }
 
-      <div className="dishes-list">
-        {menuList.length > 0 &&
-          menuList[activeTab].category_dishes.map(eachDish => (
-            <DishItem
-              key={eachDish.dish_id}
-              dish={eachDish}
-              count={dishCounts[eachDish.dish_id] || 0}
-              increaseCount={increaseCount}
-              decreaseCount={decreaseCount}
-            />
-          ))}
+      return {
+        dishCounts: {
+          ...prevState.dishCounts,
+          [dishId]: previousCount - 1,
+        },
+        cartCount: prevState.cartCount - 1,
+      }
+    })
+  }
+
+  render() {
+    const {
+      restaurantName,
+      categories,
+      activeTab,
+      cartCount,
+      dishCounts,
+      isLoading,
+    } = this.state
+
+    if (isLoading) {
+      return <h1>Loading...</h1>
+    }
+
+    const activeCategory = categories.find(
+      each => each.menu_category === activeTab,
+    )
+
+    return (
+      <div className="app-container">
+        <Navbar restaurantName={restaurantName} cartCount={cartCount} />
+
+        <CategoryTabs
+          categories={categories}
+          activeTab={activeTab}
+          changeTab={this.changeTab}
+        />
+
+        <DishList
+          dishes={activeCategory.category_dishes}
+          dishCounts={dishCounts}
+          increaseCount={this.increaseCount}
+          decreaseCount={this.decreaseCount}
+        />
       </div>
-    </div>
-  )
+    )
+  }
 }
 
 export default App

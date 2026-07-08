@@ -4,68 +4,63 @@ const DishItem = props => {
   const {dish, count, increaseCount, decreaseCount} = props
 
   const {
-    dish_id,
-    dish_name,
-    dish_price,
-    dish_currency,
-    dish_description,
-    dish_calories,
-    dish_image,
-    dish_Availability,
-    dish_Type,
+    dish_id: dishId,
+    dish_name: dishName,
+    dish_price: dishPrice,
+    dish_currency: dishCurrency,
+    dish_description: dishDescription,
+    dish_calories: dishCalories,
+    dish_image: dishImage,
+    dish_Availability: dishAvailability,
     addonCat,
+    dish_Type: dishType,
   } = dish
 
+  const hasCustomization = addonCat && addonCat.length > 0
+
   return (
-    <div className="dish-card">
-      <div className="dish-details">
-        <div className={dish_Type === 2 ? 'non-veg' : 'veg'} />
+    <li className="dish-item">
+      <div className="dish-info">
+        <div className="dish-header">
+          <div
+            className={dishType === 2 ? 'veg-indicator' : 'nonveg-indicator'}
+          />
+          <h2>{dishName}</h2>
+        </div>
 
-        <h2 className="dish-name">{dish_name}</h2>
-
-        <p className="dish-price">
-          {dish_currency} {dish_price}
+        <p className="price">
+          {dishCurrency} {dishPrice}
         </p>
 
-        <p className="dish-description">{dish_description}</p>
+        <p className="description">{dishDescription}</p>
 
-        {dish_Availability ? (
+        {dishAvailability ? (
           <div className="quantity-container">
-            <button
-              type="button"
-              className="quantity-btn"
-              onClick={() => decreaseCount(dish_id)}
-            >
+            <button type="button" onClick={() => decreaseCount(dishId)}>
               -
             </button>
 
-            <p className="count">{count}</p>
+            <p>{count}</p>
 
-            <button
-              type="button"
-              className="quantity-btn"
-              onClick={() => increaseCount(dish_id)}
-            >
+            <button type="button" onClick={() => increaseCount(dishId)}>
               +
             </button>
           </div>
         ) : (
-          <p className="not-available">Not available</p>
+          <p className="not-available">Not Available</p>
         )}
 
-        <p className="calories">{dish_calories} Calories</p>
-
-        {addonCat.length > 0 && (
+        {hasCustomization && (
           <p className="customization">Customizations available</p>
         )}
       </div>
 
-      <img
-        src={dish_image}
-        alt={dish_name}
-        className="dish-image"
-      />
-    </div>
+      <div className="dish-right">
+        <p className="calories">{dishCalories} calories</p>
+
+        <img src={dishImage} alt={dishName} className="dish-image" />
+      </div>
+    </li>
   )
 }
 
